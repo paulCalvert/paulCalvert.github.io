@@ -148,6 +148,28 @@ ul.points li { margin: 0 0 10px; }
   .approach-box { padding: 26px 22px; }
 }
 
+/* Slide deck viewer (Georgia page) */
+.deck { outline: none; }
+.deck-stage { position: relative; aspect-ratio: 16 / 9; background: #202020; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.deck-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.deck-slide.is-active { opacity: 1; }
+.deck-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%;
+  border: 0; background: rgba(255,255,255,.92); color: var(--brand); font: 900 28px/1 Roboto, sans-serif;
+  cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center; padding: 0;
+}
+.deck-arrow svg { width: 22px; height: 22px; fill: none; stroke: var(--brand); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.deck-arrow.deck-prev { left: 12px; }
+.deck-arrow.deck-next { right: 12px; }
+.deck-arrow:hover { background: #fff; }
+.deck-arrow:disabled { opacity: .3; cursor: default; }
+.deck-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+.deck-dots { display: flex; gap: 8px; }
+.deck-dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: var(--grey, #C9C5C5); cursor: pointer; }
+.deck-dot.is-active { background: var(--brand); }
+.deck-count { font-size: 14px; color: var(--muted, #6B6B6B); font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .deck-arrow { width: 36px; height: 36px; font-size: 22px; } }
+
 @media print {
   .site-header .dash, .actions, .next, .back { display: none; }
 }

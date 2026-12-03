@@ -36,32 +36,30 @@
     <h1>Redesigning Georgia's COVID-19 County Chart</h1>
     <p class="lead">In May 2020, Georgia's Department of Public Health posted a chart that made cases look like a steady fall. The data was right. The chart was wrong.</p>
     <div class="actions">
-      <a class="btn primary" href="https://docs.google.com/presentation/d/1rs8Ckhu0Gn8--DUXhytaz0_-bTKhRIcQq_DMHshDItM/edit?usp=sharing" target="_blank" rel="noopener">Open the slide deck</a>
+      <a class="btn primary" href="https://docs.google.com/presentation/d/1rs8Ckhu0Gn8--DUXhytaz0_-bTKhRIcQq_DMHshDItM/edit?usp=sharing" target="_blank" rel="noopener">Open in Google Slides</a>
       <a class="btn" href="files/Georgia%20COVID-19%20Chart%20Redesign%20-%20Paul%20Calvert.pdf" download>Download PDF</a>
     </div>
   </section>
 
   <section class="section">
-    <h2>The redesign</h2>
-    <figure class="figure">
-      <img src="img/georgia-final.png" alt="Five small panels, one per county, showing 14 days of daily COVID-19 cases on a shared scale, with weekends shaded and the last two days outlined">
-    </figure>
-    <figcaption>Small multiples: one panel per county, one shared scale. Cases did ease, with dips every weekend.</figcaption>
-  </section>
-
-  <section class="section">
-    <h2>The problem</h2>
-    <p>The department posted this chart on May 10, 2020, about two weeks after the state began to reopen. It was sorted by case count instead of by date, so every county seemed to be falling. The state apologized and replaced it. I rebuilt the daily chart for the five largest counties from the same 70 values.</p>
-    <figure class="figure">
-      <img src="img/georgia-before.png" alt="The original Georgia DPH bar chart with dates out of order">
-    </figure>
-    <figcaption>The original chart, as published May 10, 2020.</figcaption>
-    <div class="decisions" style="margin-top:26px">
-      <div><b>Dates out of order</b><span>Sorted by size, not time</span></div>
-      <div><b>Counties reshuffle daily</b><span>No way to follow one county</span></div>
-      <div><b>Incomplete days read as a drop</b><span>May 8–9 reports weren't in yet</span></div>
-      <div><b>Five colors and a legend</b><span>Hall and DeKalb are near-identical blues</span></div>
+    <h2>The deck</h2>
+    <div class="deck" id="deck" tabindex="0" aria-roledescription="carousel" aria-label="Georgia chart redesign slides">
+      <div class="deck-stage">
+        <img class="deck-slide is-active" src="img/georgia-slides/slide-1.png" alt="Slide 1: title slide, with the governor's spokesperson's May 2020 quote: Our mission failed. We apologize. It is fixed.">
+        <img class="deck-slide" src="img/georgia-slides/slide-2.png" alt="Slide 2: What happened. Georgia's Department of Public Health posted the chart on May 10, 2020, then apologized and replaced it." loading="lazy">
+        <img class="deck-slide" src="img/georgia-slides/slide-3.png" alt="Slide 3: the redesign, small multiples with one panel per county on a shared scale" loading="lazy">
+        <img class="deck-slide" src="img/georgia-slides/slide-4.png" alt="Slide 4: the problem, the original chart and what broke" loading="lazy">
+        <img class="deck-slide" src="img/georgia-slides/slide-5.png" alt="Slide 5: what I rejected, and why" loading="lazy">
+        <img class="deck-slide" src="img/georgia-slides/slide-6.png" alt="Slide 6: design decisions" loading="lazy">
+        <button class="deck-arrow deck-prev" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="deck-arrow deck-next" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="deck-bar">
+        <div class="deck-dots" role="tablist"></div>
+        <span class="deck-count" aria-live="polite">1 / 6</span>
+      </div>
     </div>
+    <p class="note" style="margin-top:10px">Use the arrows, your arrow keys, or swipe.</p>
   </section>
 
   <section class="section">
@@ -73,33 +71,6 @@
       <li>Built the charts in Python and finished the final one in Figma.</li>
       <li>Wrote the story as a short deck a leader could follow in a few minutes.</li>
     </ol>
-  </section>
-
-  <section class="section rejected">
-    <h2>What I rejected, and why</h2>
-    <div class="split">
-      <div>
-        <figure class="figure"><img src="img/georgia-rejected-a.png" alt="Grouped bar chart with dates in order and five colors"></figure>
-        <span class="tag">A. Dates in order, nothing else changed</span>
-        <p>The department's own fix, rebuilt from the same data. It still has five colors and a legend, so one county is still hard to follow across the days.</p>
-      </div>
-      <div>
-        <figure class="figure"><img src="img/georgia-rejected-b.png" alt="Line chart with one tangled line per county"></figure>
-        <span class="tag">B. One line per county</span>
-        <p>The lines tangle, and Hall's 167-case day on April 28 stretches the scale and squeezes the other four.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2>Design decisions</h2>
-    <div class="decisions">
-      <div><b>One panel per county</b><span>Fulton to Hall, largest first</span></div>
-      <div><b>Shared scale from zero</b><span>Panels compare honestly</span></div>
-      <div><b>DPH navy, one red bar</b><span>Navy from DPH's own site. Red marks Hall's spike</span></div>
-      <div><b>Weekends shaded</b><span>3 of the 4 lowest complete days are weekends</span></div>
-      <div><b>Last two days outlined</b><span>May 8–9 reports not yet in</span></div>
-    </div>
   </section>
 
   <section class="section">
@@ -115,7 +86,48 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">Paul Calvert · Data Visualization Designer · <a href="mailto:paulcalvertdesigns@gmail.com">paulcalvertdesigns@gmail.com</a></div>
+  <div class="wrap">Paul Calvert · Data Visualization Designer · <a href="mailto:paulcalvertdesigns@gmail.com">paulcalvertdesigns@gmail.com</a> · <a href="files/Paul%20Calvert%20-%20Resume.pdf" target="_blank" rel="noopener">Resume</a></div>
 </footer>
+
+<script>
+(function () {
+  var deck = document.getElementById('deck');
+  var slides = deck.querySelectorAll('.deck-slide');
+  var dots = deck.querySelector('.deck-dots');
+  var count = deck.querySelector('.deck-count');
+  var prev = deck.querySelector('.deck-prev'), next = deck.querySelector('.deck-next');
+  var i = 0, n = slides.length;
+  for (var k = 0; k < n; k++) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'deck-dot'; b.setAttribute('aria-label', 'Go to slide ' + (k + 1));
+    b.addEventListener('click', (function (j) { return function () { go(j); }; })(k));
+    dots.appendChild(b);
+  }
+  function go(j) {
+    i = Math.max(0, Math.min(n - 1, j));
+    for (var k = 0; k < n; k++) {
+      slides[k].classList.toggle('is-active', k === i);
+      dots.children[k].classList.toggle('is-active', k === i);
+    }
+    count.textContent = (i + 1) + ' / ' + n;
+    prev.disabled = i === 0; next.disabled = i === n - 1;
+  }
+  prev.addEventListener('click', function () { go(i - 1); });
+  next.addEventListener('click', function () { go(i + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input, textarea')) return;
+    if (e.key === 'ArrowRight') go(i + 1);
+    if (e.key === 'ArrowLeft') go(i - 1);
+  });
+  var x0 = null;
+  deck.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  deck.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+  });
+  go(0);
+})();
+</script>
 </body>
 </html>
