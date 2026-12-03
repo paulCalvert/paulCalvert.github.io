@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- og -->
+<meta name="description" content="Over a third of dropouts in a typical Phase 3 trial have nothing to do with the drug.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Why Do People Leave Clinical Trials?">
+<meta property="og:description" content="Over a third of dropouts in a typical Phase 3 trial have nothing to do with the drug.">
+<meta property="og:url" content="https://paulcalvert.github.io/trial-dropout.html">
+<meta property="og:image" content="https://paulcalvert.github.io/img/trial-onepager.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /og -->
+<title>Why Do People Leave Clinical Trials? · Paul Calvert</title>
+<link rel="icon" href="img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="site-header wrap">
+  <a class="brand" href="./">
+    <img src="img/logo.svg" alt="">
+    <span><span class="brand-name">Paul Calvert</span><br><span class="brand-title">Data Visualization Designer · Portland, Oregon</span></span>
+  </a>
+  <div class="dash"></div>
+</header>
+
+<main class="wrap">
+  <a class="back" href="./">← All projects</a>
+
+  <section class="project-head">
+    <p class="eyebrow">One-page PDF · 14,812 Phase 3 trials</p>
+    <h1>Why Do People Leave Clinical Trials?</h1>
+    <p class="lead">In a typical Phase 3 trial, over a third of the people who drop out leave for reasons that have nothing to do with the drug. They quit, or they stop showing up.</p>
+    <div class="actions">
+      <a class="btn primary" href="files/Clinical%20Trial%20Dropout%20-%20Paul%20Calvert.pdf" target="_blank" rel="noopener">Open the PDF</a>
+      <a class="btn" href="files/Clinical%20Trial%20Dropout%20-%20Paul%20Calvert.pdf" download>Download PDF</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>The piece</h2>
+    <figure class="figure">
+      <img src="img/trial-onepager.png" alt="One-page layout: a bar chart of why people leave clinical trials, with small multiples by disease area below">
+    </figure>
+  </section>
+
+  <section class="section">
+    <h2>The problem</h2>
+    <p>Clinical trials lose about 1 in 7 people who start. Every trial that posts results to ClinicalTrials.gov records why each person left, as free text. I wanted to know what those reasons add up to, and whether they change by disease.</p>
+  </section>
+
+  <section class="section">
+    <h2>Process</h2>
+    <ol class="steps">
+      <li>Pulled every Phase 3 trial with posted results from the ClinicalTrials.gov API: 14,909 trials, 14,812 of them usable.</li>
+      <li>Grouped the free-text reasons by keyword into six categories, then grouped those by meaning: the patient, medical, trial operations, and unknown.</li>
+      <li>Counted each trial once, so the result describes a typical trial (more on that choice below).</li>
+      <li>Checked trial length and healthy volunteers before trusting the differences between diseases.</li>
+      <li>Built the charts in Python and laid out the page in Figma.</li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>A choice I made: each trial counts once</h2>
+    <div class="callout">
+      <p>Counted by trial, 36% of dropouts quit or were lost. Counted by person, it's 29%, because a few huge trials outweigh thousands of typical ones. A sponsor runs one trial at a time, so I led with the trial view. With stakeholders I'd show both and let them weigh in on which question matters more.</p>
+    </div>
+  </section>
+
+  <section class="section rejected">
+    <h2>What I rejected, and why</h2>
+    <div class="split">
+      <div>
+        <figure class="figure"><img src="img/trial-rejected-a.png" alt="Bar chart counting every person instead of each trial"></figure>
+        <span class="tag">A. Every person counted</span>
+        <p>A few huge trials outweigh thousands of typical ones, so the chart describes the biggest trials, not a typical one.</p>
+      </div>
+      <div>
+        <figure class="figure"><img src="img/trial-rejected-b.png" alt="Stacked bar chart, one bar per disease, six colors"></figure>
+        <span class="tag">B. One stacked bar per disease</span>
+        <p>Six colors, and only the first segment lines up. Plain horizontal bars with one highlight color put the finding first.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Checks</h2>
+    <ul class="points">
+      <li><b>Trial length.</b> Cancer trials run about twice as long as most others. Adjusted for length, cancer moves from 21% to 25% and is still the lowest. The story holds.</li>
+      <li><b>People who feel well.</b> In the 826 trials that accept healthy volunteers, 66% of dropouts quit or went missing, against 34% in the 8,390 patient-only trials. Part of that gap is arithmetic: when medical reasons shrink, the other shares grow.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>What the data can't tell us</h2>
+    <ul class="points">
+      <li><b>Why mental health trials run high.</b> My guess is people feel better and stop their meds. The data can't confirm it.</li>
+      <li><b>When people leave.</b> The registry says why, not when. Answering that takes patient-level data.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Tools</h2>
+    <ul class="tools"><li>ClinicalTrials.gov API</li><li>Python</li><li>matplotlib</li><li>Figma</li></ul>
+    <p class="note" style="margin-top:18px">Data: ClinicalTrials.gov API, Phase 3 trials with posted results, pulled December 2, 2026. Reasons are free text, grouped by keyword, so a few may be misfiled.</p>
+  </section>
+
+  <nav class="next">
+    <a href="georgia.html">← Georgia's COVID-19 County Chart</a>
+    <a href="standards.html">Next: Data Viz Standards →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Paul Calvert · Data Visualization Designer · <a href="mailto:paulcalvertdesigns@gmail.com">paulcalvertdesigns@gmail.com</a></div>
+</footer>
+</body>
+</html>

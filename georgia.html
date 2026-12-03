@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- og -->
+<meta name="description" content="The data was right. The chart was wrong. A redesign of Georgia's May 2020 county chart.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Redesigning Georgia's COVID-19 County Chart">
+<meta property="og:description" content="The data was right. The chart was wrong. A redesign of Georgia's May 2020 county chart.">
+<meta property="og:url" content="https://paulcalvert.github.io/georgia.html">
+<meta property="og:image" content="https://paulcalvert.github.io/img/georgia-final.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /og -->
+<title>Redesigning Georgia's COVID-19 County Chart · Paul Calvert</title>
+<link rel="icon" href="img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="site-header wrap">
+  <a class="brand" href="./">
+    <img src="img/logo.svg" alt="">
+    <span><span class="brand-name">Paul Calvert</span><br><span class="brand-title">Data Visualization Designer · Portland, Oregon</span></span>
+  </a>
+  <div class="dash"></div>
+</header>
+
+<main class="wrap">
+  <a class="back" href="./">← All projects</a>
+
+  <section class="project-head">
+    <p class="eyebrow">Google Slides deck · 6 slides</p>
+    <h1>Redesigning Georgia's COVID-19 County Chart</h1>
+    <p class="lead">In May 2020, Georgia's Department of Public Health posted a chart that made cases look like a steady fall. The data was right. The chart was wrong.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://docs.google.com/presentation/d/1rs8Ckhu0Gn8--DUXhytaz0_-bTKhRIcQq_DMHshDItM/edit?usp=sharing" target="_blank" rel="noopener">Open the slide deck</a>
+      <a class="btn" href="files/Georgia%20COVID-19%20Chart%20Redesign%20-%20Paul%20Calvert.pdf" download>Download PDF</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>The redesign</h2>
+    <figure class="figure">
+      <img src="img/georgia-final.png" alt="Five small panels, one per county, showing 14 days of daily COVID-19 cases on a shared scale, with weekends shaded and the last two days outlined">
+    </figure>
+    <figcaption>Small multiples: one panel per county, one shared scale. Cases did ease, with dips every weekend.</figcaption>
+  </section>
+
+  <section class="section">
+    <h2>The problem</h2>
+    <p>The department posted this chart on May 10, 2020, about two weeks after the state began to reopen. It was sorted by case count instead of by date, so every county seemed to be falling. The state apologized and replaced it. I rebuilt the daily chart for the five largest counties from the same 70 values.</p>
+    <figure class="figure">
+      <img src="img/georgia-before.png" alt="The original Georgia DPH bar chart with dates out of order">
+    </figure>
+    <figcaption>The original chart, as published May 10, 2020.</figcaption>
+    <div class="decisions" style="margin-top:26px">
+      <div><b>Dates out of order</b><span>Sorted by size, not time</span></div>
+      <div><b>Counties reshuffle daily</b><span>No way to follow one county</span></div>
+      <div><b>Incomplete days read as a drop</b><span>May 8–9 reports weren't in yet</span></div>
+      <div><b>Five colors and a legend</b><span>Hall and DeKalb are near-identical blues</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Process</h2>
+    <ol class="steps">
+      <li>Read the 70 values (14 days × 5 counties) from the published chart, to within one case.</li>
+      <li>Named everything that broke, so each fix had a reason.</li>
+      <li>Tried the department's own fix and a line chart before settling on small multiples.</li>
+      <li>Built the charts in Python and finished the final one in Figma.</li>
+      <li>Wrote the story as a short deck a leader could follow in a few minutes.</li>
+    </ol>
+  </section>
+
+  <section class="section rejected">
+    <h2>What I rejected, and why</h2>
+    <div class="split">
+      <div>
+        <figure class="figure"><img src="img/georgia-rejected-a.png" alt="Grouped bar chart with dates in order and five colors"></figure>
+        <span class="tag">A. Dates in order, nothing else changed</span>
+        <p>The department's own fix, rebuilt from the same data. It still has five colors and a legend, so one county is still hard to follow across the days.</p>
+      </div>
+      <div>
+        <figure class="figure"><img src="img/georgia-rejected-b.png" alt="Line chart with one tangled line per county"></figure>
+        <span class="tag">B. One line per county</span>
+        <p>The lines tangle, and Hall's 167-case day on April 28 stretches the scale and squeezes the other four.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Design decisions</h2>
+    <div class="decisions">
+      <div><b>One panel per county</b><span>Fulton to Hall, largest first</span></div>
+      <div><b>Shared scale from zero</b><span>Panels compare honestly</span></div>
+      <div><b>DPH navy, one red bar</b><span>Navy from DPH's own site. Red marks Hall's spike</span></div>
+      <div><b>Weekends shaded</b><span>3 of the 4 lowest complete days are weekends</span></div>
+      <div><b>Last two days outlined</b><span>May 8–9 reports not yet in</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Tools</h2>
+    <ul class="tools"><li>Python</li><li>matplotlib</li><li>Figma</li><li>Google Slides</li></ul>
+    <p class="note" style="margin-top:18px">Data: 70 values (14 days × 5 counties) read from the published Georgia DPH chart of May 10, 2020, ±1 case. No new data added.</p>
+  </section>
+
+  <nav class="next">
+    <a href="./">← All projects</a>
+    <a href="trial-dropout.html">Next: Why Do People Leave Clinical Trials? →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Paul Calvert · Data Visualization Designer · <a href="mailto:paulcalvertdesigns@gmail.com">paulcalvertdesigns@gmail.com</a></div>
+</footer>
+</body>
+</html>

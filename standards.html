@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- og -->
+<meta name="description" content="The reporting standards I built at Follow Up Boss, rebuilt with made-up data.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Data Viz Standards">
+<meta property="og:description" content="The reporting standards I built at Follow Up Boss, rebuilt with made-up data.">
+<meta property="og:url" content="https://paulcalvert.github.io/standards.html">
+<meta property="og:image" content="https://paulcalvert.github.io/img/standards-1.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /og -->
+<title>Data Viz Standards · Paul Calvert</title>
+<link rel="icon" href="img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="site-header wrap">
+  <a class="brand" href="./">
+    <img src="img/logo.svg" alt="">
+    <span><span class="brand-name">Paul Calvert</span><br><span class="brand-title">Data Visualization Designer · Portland, Oregon</span></span>
+  </a>
+  <div class="dash"></div>
+</header>
+
+<main class="wrap">
+  <a class="back" href="./">← All projects</a>
+
+  <section class="project-head">
+    <p class="eyebrow">5-page PDF · Made-up data</p>
+    <h1>Data Viz Standards</h1>
+    <p class="lead">Follow Up Boss had no data team when I joined. These are the reporting standards I built there, rebuilt with made-up data.</p>
+    <div class="actions">
+      <a class="btn primary" href="files/Data%20Viz%20Standards%20-%20Paul%20Calvert.pdf" target="_blank" rel="noopener">Open the PDF</a>
+      <a class="btn" href="files/Data%20Viz%20Standards%20-%20Paul%20Calvert.pdf" download>Download PDF</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>The problem</h2>
+    <p>Reporting had been handled by outside vendors, and once those contracts ended, it was up to me. There was little documentation, and the same metric could mean different things in different queries. The job was to build a reporting space leadership could trust, from nothing.</p>
+  </section>
+
+  <section class="section">
+    <h2>The pages</h2>
+    <div class="pages">
+      <div>
+        <figure class="figure flush"><img src="img/standards-1.png" alt="Page 1: Building reporting from zero"></figure>
+        <figcaption><b>1. Building reporting from zero.</b> The story: situation, task, action, result.</figcaption>
+      </div>
+      <div>
+        <figure class="figure flush"><img src="img/standards-2.png" alt="Page 2: How I built dashboards"></figure>
+        <figcaption><b>2. How I built dashboards.</b> Dashboard habits, and chart rules shown as don't/do pairs on identical data.</figcaption>
+      </div>
+      <div>
+        <figure class="figure flush"><img src="img/standards-3.png" alt="Page 3: How a number gets defined"></figure>
+        <figcaption><b>3. How a number gets defined.</b> A metric dictionary entry, three ways to count a user, and the path from research to a published metric.</figcaption>
+      </div>
+      <div>
+        <figure class="figure flush"><img src="img/standards-4.png" alt="Page 4: The chart I argued against"></figure>
+        <figcaption><b>4. The chart I argued against.</b> A dual-axis request, and the bar chart and three BANs I'd ship instead.</figcaption>
+      </div>
+      <div>
+        <figure class="figure flush"><img src="img/standards-5.png" alt="Page 5: The analysis that changed a team"></figure>
+        <figcaption><b>5. The analysis that changed a team.</b> Trials that convert double their sessions on day 2, and what Customer Success did with that.</figcaption>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Process</h2>
+    <ol class="steps">
+      <li>Wrote a two-year plan and partnered with engineering to stand up a Redshift data warehouse.</li>
+      <li>Mapped the data we had and the data we didn't, and built the metrics from what we had.</li>
+      <li>Documented as I built: every metric went into a dictionary with a plain definition, why it matters, the exact query, and the reports that use it.</li>
+      <li>Marked any metric without a source as "coming soon" instead of publishing an estimate.</li>
+      <li>Trained each team's report users and, after the acquisition, the parent company's analysts.</li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>When I pushed back</h2>
+    <div class="callout">
+      <p>A leadership review asked for monthly revenue gains and losses with total revenue as a line on a second axis. I argued the total didn't need a chart: it was nearly flat, and three BANs said it faster. The request stood, so I built it.</p>
+      <p><b>A few months later it was retired: no decision depended on it.</b></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Tools</h2>
+    <div class="tools-group">
+      <p class="label">At Follow Up Boss</p>
+      <ul class="tools"><li>SQL</li><li>Redshift</li><li>Metabase</li></ul>
+    </div>
+    <div class="tools-group">
+      <p class="label">After the acquisition</p>
+      <ul class="tools"><li>dbt</li><li>Databricks</li></ul>
+    </div>
+    <div class="tools-group">
+      <p class="label">For this piece</p>
+      <ul class="tools"><li>Python</li><li>matplotlib</li><li>Figma</li></ul>
+    </div>
+  </section>
+
+  <nav class="next">
+    <a href="trial-dropout.html">← Why Do People Leave Clinical Trials?</a>
+    <a href="./">All projects →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Paul Calvert · Data Visualization Designer · <a href="mailto:paulcalvertdesigns@gmail.com">paulcalvertdesigns@gmail.com</a></div>
+</footer>
+</body>
+</html>
