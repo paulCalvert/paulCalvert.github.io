@@ -54,7 +54,12 @@ p { margin: 0 0 14px; max-width: 760px; }
 /* index */
 .intro { padding: 54px 0 20px; }
 .intro .lead { font-size: 26px; font-weight: 700; max-width: 820px; }
-.approach { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: 26px 0 8px; }
+.approach-box { position: relative; margin: 34px 0 18px; padding: 30px 40px 30px; }
+.approach-box::before, .approach-box::after { content: ""; position: absolute; width: 34px; height: 34px; border: 0 solid var(--brand); }
+.approach-box::before { top: 0; left: 0; border-top-width: 3px; border-left-width: 3px; }
+.approach-box::after { bottom: 0; right: 0; border-bottom-width: 3px; border-right-width: 3px; }
+.approach-box .label { font-size: 12px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); margin: 0 0 14px; }
+.approach { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
 .approach h3 { font-size: 16px; }
 .approach p { font-size: 15.5px; color: var(--ink); }
 
@@ -139,6 +144,8 @@ ul.points li { margin: 0 0 10px; }
   h1 { font-size: 30px; }
   .lead, .intro .lead { font-size: 19px; }
   .cards, .approach, .split { grid-template-columns: 1fr; }
+  .approach { gap: 20px; }
+  .approach-box { padding: 26px 22px; }
 }
 
 @media print {
