@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=2026120314">
+<link rel="stylesheet" href="css/site.css?v=2026120315">
 </head>
 <body>
 <header class="site-header wrap">
@@ -42,29 +42,24 @@
   </section>
 
   <section class="section piece">
-    <h2>The pages</h2>
-    <div class="pages">
-      <div>
-        <figure class="figure flush"><img src="img/standards-1.png" alt="Page 1: Building reporting from zero"></figure>
-        <figcaption><b>1. Building reporting from zero.</b> The story: situation, task, action, result.</figcaption>
+    <div class="book" id="book" tabindex="0" aria-label="Data Viz Standards, 5 pages">
+      <div class="book-desk">
+        <div class="book-pages">
+          <figure class="book-page" data-caption="<b>1. Building reporting from zero.</b> The story: situation, task, action, result."><img src="img/standards-1.png" alt="Page 1: Building reporting from zero"></figure>
+          <figure class="book-page" data-caption="<b>2. How I built dashboards.</b> Dashboard habits, and chart rules shown as don't/do pairs on identical data."><img src="img/standards-2.png" alt="Page 2: How I built dashboards"></figure>
+          <figure class="book-page" data-caption="<b>3. How a number gets defined.</b> A metric dictionary entry, three ways to count a user, and the path from research to a published metric."><img src="img/standards-3.png" alt="Page 3: How a number gets defined"></figure>
+          <figure class="book-page" data-caption="<b>4. The chart I argued against.</b> A dual-axis request, and the bar chart and three BANs I'd ship instead."><img src="img/standards-4.png" alt="Page 4: The chart I argued against"></figure>
+          <figure class="book-page" data-caption="<b>5. The analysis that changed a team.</b> Trials that convert double their sessions on day 2, and what Customer Success did with that."><img src="img/standards-5.png" alt="Page 5: The analysis that changed a team"></figure>
+        </div>
+        <button class="deck-arrow deck-prev" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="deck-arrow deck-next" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <div>
-        <figure class="figure flush"><img src="img/standards-2.png" alt="Page 2: How I built dashboards"></figure>
-        <figcaption><b>2. How I built dashboards.</b> Dashboard habits, and chart rules shown as don't/do pairs on identical data.</figcaption>
-      </div>
-      <div>
-        <figure class="figure flush"><img src="img/standards-3.png" alt="Page 3: How a number gets defined"></figure>
-        <figcaption><b>3. How a number gets defined.</b> A metric dictionary entry, three ways to count a user, and the path from research to a published metric.</figcaption>
-      </div>
-      <div>
-        <figure class="figure flush"><img src="img/standards-4.png" alt="Page 4: The chart I argued against"></figure>
-        <figcaption><b>4. The chart I argued against.</b> A dual-axis request, and the bar chart and three BANs I'd ship instead.</figcaption>
-      </div>
-      <div>
-        <figure class="figure flush"><img src="img/standards-5.png" alt="Page 5: The analysis that changed a team"></figure>
-        <figcaption><b>5. The analysis that changed a team.</b> Trials that convert double their sessions on day 2, and what Customer Success did with that.</figcaption>
+      <div class="book-bar">
+        <p class="book-caption" aria-live="polite"></p>
+        <div class="book-nums"></div>
       </div>
     </div>
+    <p class="note" style="margin-top:6px">Turn pages with the arrows, your arrow keys, or swipe.</p>
   </section>
 
   <div class="behind">
@@ -121,5 +116,64 @@
 <footer class="site-footer">
   <div class="wrap">Paul Calvert · Data Visualization Designer · <a href="mailto:paulcalvertdesigns@gmail.com">paulcalvertdesigns@gmail.com</a></div>
 </footer>
+<script>
+(function () {
+  var book = document.getElementById('book');
+  var pages = book.querySelectorAll('.book-page');
+  var cap = book.querySelector('.book-caption');
+  var nums = book.querySelector('.book-nums');
+  var prev = book.querySelector('.deck-prev'), next = book.querySelector('.deck-next');
+  var n = pages.length, i = 0, busy = false;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (var k = 0; k < n; k++) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'book-num'; b.textContent = k + 1;
+    b.setAttribute('aria-label', 'Go to page ' + (k + 1));
+    b.addEventListener('click', (function (j) { return function () { go(j); }; })(k));
+    nums.appendChild(b);
+  }
+  function show(j) {
+    for (var k = 0; k < n; k++) {
+      pages[k].className = 'book-page' + (k === j ? ' is-active' : '');
+      nums.children[k].classList.toggle('is-active', k === j);
+    }
+    i = j;
+    cap.innerHTML = pages[j].getAttribute('data-caption');
+    prev.disabled = j === 0; next.disabled = j === n - 1;
+  }
+  function go(j) {
+    j = Math.max(0, Math.min(n - 1, j));
+    if (j === i || busy) return;
+    if (still) { show(j); return; }
+    busy = true;
+    var fwd = j > i, from = pages[i], to = pages[j];
+    if (fwd) {          // current page lifts and turns away, revealing the next one beneath
+      to.className = 'book-page is-under';
+      from.className = 'book-page is-active turn-out';
+    } else {            // the earlier page turns back in on top of the current one
+      from.className = 'book-page is-under';
+      to.className = 'book-page is-active turn-in';
+    }
+    (fwd ? from : to).addEventListener('animationend', function done() {
+      this.removeEventListener('animationend', done);
+      busy = false; show(j);
+    });
+  }
+  prev.addEventListener('click', function () { go(i - 1); });
+  next.addEventListener('click', function () { go(i + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') go(i + 1);
+    if (e.key === 'ArrowLeft') go(i - 1);
+  });
+  var x0 = null;
+  book.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  book.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+  });
+  show(0);
+})();
+</script>
 </body>
 </html>
