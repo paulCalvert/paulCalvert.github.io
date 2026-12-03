@@ -221,6 +221,39 @@ ul.points li { margin: 0 0 10px; }
   .book-bar { flex-direction: column; gap: 10px; }
 }
 
+/* Full screen view of a piece (js/full.js) */
+.zoom-target { position: relative; cursor: zoom-in; }
+.full-open, .full-close {
+  width: 38px; height: 38px; border-radius: 6px; border: 0; padding: 0; cursor: pointer;
+  background: rgba(255,255,255,.94); box-shadow: 0 1px 4px rgba(0,0,0,.25);
+  display: flex; align-items: center; justify-content: center;
+}
+.full-open svg, .full-close svg { width: 20px; height: 20px; fill: none; stroke: var(--brand); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.full-open { position: absolute; top: 10px; right: 10px; z-index: 6; }
+.full-close { display: none; }
+body.full-lock { overflow: hidden; }
+.is-full {
+  position: fixed; inset: 0; z-index: 1000; margin: 0; border: 0; border-radius: 0;
+  background: #161616; padding: 62px 24px 18px; overflow: auto;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.is-full .zoom-target { cursor: default; }
+.is-full .full-open { display: none; }
+.is-full .full-close { display: flex; position: fixed; top: 12px; right: 14px; z-index: 1001; }
+/* slides full screen */
+.deck.is-full .deck-stage, .deck.is-full .deck-bar { width: min(100%, calc((100vh - 130px) * 16 / 9)); margin-left: auto; margin-right: auto; }
+.deck.is-full .deck-stage { border: 0; }
+.deck.is-full .deck-count { color: #bbb; }
+/* page turner full screen */
+.book.is-full .book-desk { background: transparent; padding: 0 60px; }
+.book.is-full .book-pages, .book.is-full .book-bar { width: min(100%, calc((100vh - 150px) * 792 / 612)); margin-left: auto; margin-right: auto; }
+.book.is-full .book-caption { color: #aaa; }
+.book.is-full .book-caption b { color: #fff; }
+.book.is-full .book-num:not(.is-active) { background: #2a2a2a; border-color: #444; color: #ddd; }
+/* single image full screen: fit the width, scroll if tall */
+.figure.is-full { display: block; padding: 62px 24px 24px; }
+.figure.is-full img { width: min(100%, 1150px); margin: 0 auto; background: #fff; }
+
 @media print {
   .site-header .dash, .actions, .next, .back { display: none; }
 }

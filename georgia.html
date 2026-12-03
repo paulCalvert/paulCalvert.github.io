@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=2026120315">
+<link rel="stylesheet" href="css/site.css?v=2026120316">
 </head>
 <body>
 <header class="site-header wrap">
@@ -42,7 +42,7 @@
   </section>
 
   <section class="section piece">
-    <div class="deck" id="deck" tabindex="0" aria-roledescription="carousel" aria-label="Georgia chart redesign slides">
+    <div class="deck" id="deck" data-full=".deck-stage" tabindex="0" aria-roledescription="carousel" aria-label="Georgia chart redesign slides">
       <div class="deck-stage">
         <img class="deck-slide is-active" src="img/georgia-slides/slide-1.svg" alt="Slide 1: title slide, with the governor's spokesperson's May 2020 quote: Our mission failed. We apologize. It is fixed.">
         <img class="deck-slide" src="img/georgia-slides/slide-2.svg" alt="Slide 2: What happened. Georgia's Department of Public Health posted the chart on May 10, 2020, then apologized and replaced it." loading="lazy">
@@ -58,7 +58,7 @@
         <span class="deck-count" aria-live="polite">1 / 6</span>
       </div>
     </div>
-    <p class="note" style="margin-top:10px">Use the arrows, your arrow keys, or swipe.</p>
+    <p class="note" style="margin-top:10px">Use the arrows, your arrow keys, or swipe. Click the slide to view it full screen.</p>
   </section>
 
   <div class="behind">
@@ -133,5 +133,6 @@
   go(0);
 })();
 </script>
+<script src="js/full.js?v=2026120316"></script>
 </body>
 </html>
