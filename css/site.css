@@ -55,9 +55,14 @@ p { margin: 0 0 14px; max-width: 760px; }
 .intro { padding: 54px 0 20px; }
 .intro .lead { font-size: 26px; font-weight: 700; max-width: 820px; }
 .approach-box { position: relative; margin: 34px 0 18px; padding: 30px 40px 30px; }
-.approach-box::before, .approach-box::after { content: ""; position: absolute; width: 34px; height: 34px; border: 0 solid var(--brand); }
-.approach-box::before { top: 0; left: 0; border-top-width: 3px; border-left-width: 3px; }
-.approach-box::after { bottom: 0; right: 0; border-bottom-width: 3px; border-right-width: 3px; }
+/* corner brackets: home "How I work" + the piece on each project page */
+.approach-box::before, .approach-box::after, .piece::before, .piece::after { content: ""; position: absolute; width: 34px; height: 34px; border: 0 solid var(--brand); }
+.approach-box::before, .piece::before { top: 0; left: 0; border-top-width: 3px; border-left-width: 3px; }
+.approach-box::after, .piece::after { bottom: 0; right: 0; border-bottom-width: 3px; border-right-width: 3px; }
+.section.piece { position: relative; margin-top: 40px; padding: 30px 30px 26px; }
+.behind { margin-top: 70px; }
+.behind-title { margin: 26px 0 0; font-size: 28px; font-weight: 900; text-transform: uppercase; letter-spacing: .02em; color: var(--ink); }
+.behind + .section { padding-top: 30px; }
 .approach-box .label { font-size: 12px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); margin: 0 0 14px; }
 .approach { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
 .approach h3 { font-size: 16px; }
@@ -146,6 +151,9 @@ ul.points li { margin: 0 0 10px; }
   .cards, .approach, .split { grid-template-columns: 1fr; }
   .approach { gap: 20px; }
   .approach-box { padding: 26px 22px; }
+  .section.piece { padding: 24px 14px 20px; }
+  .behind { margin-top: 50px; }
+  .behind-title { font-size: 22px; }
 }
 
 /* Slide deck viewer (Georgia page) */
